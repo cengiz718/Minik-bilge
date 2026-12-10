@@ -7,10 +7,12 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,8 +23,15 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      # Install only currently supported SDK packages. The old setup-android
+      # default attempted to install the removed "tools" package and failed.
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-36
+            build-tools;36.0.0
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -60,6 +69,7 @@ jobs:
         with:
           name: minik-bilge-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
 
       - name: Upload Release APK & AAB Artifacts
         uses: actions/upload-artifact@v4
@@ -68,3 +78,4 @@ jobs:
           path: |
             app/build/outputs/apk/release/*.apk
             app/build/outputs/bundle/release/*.aab
+          if-no-files-found: warn
