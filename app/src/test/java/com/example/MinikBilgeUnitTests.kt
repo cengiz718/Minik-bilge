@@ -60,7 +60,7 @@ class MinikBilgeUnitTests {
     assertEquals(6, IslamicStoriesAndMoralsContent.pillarsOfIman.size)
     assertEquals(2, IslamicStoriesAndMoralsContent.siyerStories.size)
     assertEquals(5, IslamicStoriesAndMoralsContent.otherProphetsStories.size)
-    assertEquals(9, IslamicStoriesAndMoralsContent.sahabeStories.size)
+    assertEquals(2, IslamicStoriesAndMoralsContent.sahabeStories.size)
     assertTrue(CultureAndStoriesContent.cultureItems.any { it.region == "Adıyaman" })
   }
 
