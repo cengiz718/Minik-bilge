@@ -25,6 +25,7 @@ data class EducationalStory(
   val questionTr: String,
   val options: List<String>,
   val correctIndex: Int,
+  val sourceRef: String = "Eğitici çocuk hikâyesi",
 )
 
 data class CultureItem(
@@ -44,7 +45,7 @@ data class ChildrenChant(
   val emoji: String,
   val titleTr: String,
   val lyricsLines: List<String>,
-  val melodyHz: Double,
+  val melodyHz: List<Pair<Double, Int>>,
 )
 
 object CultureAndStoriesContent {
@@ -89,11 +90,11 @@ object CultureAndStoriesContent {
 
   val musicAndChants = listOf(
     ChildrenChant("selam", "👋", "Selamlaşma Şarkısı",
-      listOf("Merhaba, merhaba, güzel bir gün", "Gülümse, selam ver, mutlu ol bugün"), 523.25),
+      listOf("Merhaba, merhaba, güzel bir gün", "Gülümse, selam ver, mutlu ol bugün"), listOf(523.25 to 300, 587.33 to 300, 659.25 to 450)),
     ChildrenChant("besmele", "🌙", "Besmele İlahisi",
-      listOf("Bismillah der başlarım", "Güzel işler yaparım", "Allah'ı anar, şükrederim"), 587.33),
+      listOf("Bismillah der başlarım", "Güzel işler yaparım", "Allah'ı anar, şükrederim"), listOf(587.33 to 350, 659.25 to 350, 587.33 to 500)),
     ChildrenChant("temizlik", "🧼", "Temizlik Şarkısı",
-      listOf("Ellerimi yıkarım", "Mis gibi temiz kalırım", "Sağlığıma dikkat ederim"), 659.25),
+      listOf("Ellerimi yıkarım", "Mis gibi temiz kalırım", "Sağlığıma dikkat ederim"), listOf(659.25 to 300, 587.33 to 300, 523.25 to 500)),
   )
 
   val cultureItems = listOf(
