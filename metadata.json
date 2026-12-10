@@ -1,0 +1,6 @@
+{
+  "name": "Minik Bilge",
+  "description": "3-6 yaş okul öncesi eğitim, zekâ gelişimi, Türkçe, matematik, fen, sosyal beceriler, Adıyaman ve Türkiye kültürü, kapsamlı İslami eğitim (Elifba, sureler, dualar, siyer, güzel ahlak), sesli anlatım, Room yerel veritabanı ve ebeveyn kontrolü platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
